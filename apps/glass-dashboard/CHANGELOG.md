@@ -1,5 +1,9 @@
 # Glass Dashboard
 
+## 0.1.7
+
+Improve weather layout and reconnect reliability
+
 ## 0.1.6
 
 - Add a configurable precision level for the fuzzy clock, from dayparts to five-minute phrases.

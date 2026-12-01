@@ -252,6 +252,8 @@ function Weather({ unit, location, sharingEnabled, onSearch, showExtremesBeside 
 
   useEffect(() => {
     let cancelled = false;
+    let timer;
+    let requestInProgress = false;
     if (!sharingEnabled) {
       setWeather(null);
       setLoading(false);
@@ -260,7 +262,10 @@ function Weather({ unit, location, sharingEnabled, onSearch, showExtremesBeside 
     }
 
     async function load() {
+      if (cancelled || requestInProgress) return;
+      requestInProgress = true;
       setLoading(true);
+      let succeeded = false;
       try {
         let place = null;
         if (location) {
@@ -274,6 +279,7 @@ function Weather({ unit, location, sharingEnabled, onSearch, showExtremesBeside 
         if (!cancelled) {
           setWeather({ ...data, placeName: place.name || place.admin1 || location });
           setError('');
+          succeeded = true;
         }
       } catch (error) {
         if (!cancelled) {
@@ -281,12 +287,29 @@ function Weather({ unit, location, sharingEnabled, onSearch, showExtremesBeside 
           setError(error instanceof Error ? error.message : 'Weather is unavailable');
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        requestInProgress = false;
+        if (!cancelled) {
+          setLoading(false);
+          timer = window.setTimeout(load, succeeded ? 15 * 60 * 1000 : 30 * 1000);
+        }
       }
     }
+
+    function refreshWhenActive() {
+      if (document.visibilityState !== 'visible') return;
+      window.clearTimeout(timer);
+      load();
+    }
+
     load();
-    const timer = window.setInterval(load, 15 * 60 * 1000);
-    return () => { cancelled = true; window.clearInterval(timer); };
+    window.addEventListener('focus', refreshWhenActive);
+    document.addEventListener('visibilitychange', refreshWhenActive);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', refreshWhenActive);
+      document.removeEventListener('visibilitychange', refreshWhenActive);
+    };
   }, [location, sharingEnabled, unit]);
 
   const temperature = weather?.current?.temperature_2m;
