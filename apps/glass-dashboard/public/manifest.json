@@ -1,7 +1,7 @@
 {
   "id": "0199c5e8-7a3e-7d19-ae2f-3b4ce4d7a301",
   "name": "Glass Dashboard",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "A liquid-glass dashboard with clock, weather and playback.",
   "categories": [
     "dashboards",
@@ -68,6 +68,7 @@
           "ocean",
           "aurora",
           "sunset",
+          "hearth",
           "solid-charcoal",
           "solid-navy",
           "solid-forest"
@@ -77,6 +78,7 @@
           "ocean": "Ocean gradient",
           "aurora": "Aurora gradient",
           "sunset": "Sunset gradient",
+          "hearth": "Hearth",
           "solid-charcoal": "Solid charcoal",
           "solid-navy": "Solid navy",
           "solid-forest": "Solid forest"
