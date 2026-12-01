@@ -1,5 +1,9 @@
 # Glass Dashboard
 
+## 0.1.8
+
+Update Soundtrack player spacing and add the animated Hearth theme
+
 ## 0.1.7
 
 Improve weather layout and reconnect reliability
