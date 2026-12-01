@@ -68,6 +68,7 @@
           "ocean",
           "aurora",
           "sunset",
+          "hearth",
           "solid-charcoal",
           "solid-navy",
           "solid-forest"
@@ -77,6 +78,7 @@
           "ocean": "Ocean gradient",
           "aurora": "Aurora gradient",
           "sunset": "Sunset gradient",
+          "hearth": "Hearth",
           "solid-charcoal": "Solid charcoal",
           "solid-navy": "Solid navy",
           "solid-forest": "Solid forest"

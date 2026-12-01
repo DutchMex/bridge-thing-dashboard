@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BridgethingClient } from '@bridgething/client';
 
 const client = new BridgethingClient();
+const searchParams = new URLSearchParams(window.location.search);
+const soundtrackPreview = import.meta.env.DEV && searchParams.has('previewSoundtrack');
+const hearthPreview = import.meta.env.DEV && searchParams.has('previewHearth');
 
 function Icon({ name, size = 20 }) {
   const paths = {
@@ -571,7 +574,31 @@ function SoundtrackCard({ track }) {
   );
 }
 
-export default function App() {
+function SoundtrackPreview() {
+  return (
+    <main className="soundtrack-preview">
+      <div className="soundtrack-preview-frame">
+        <SoundtrackCard track={{ title: 'Evening Lights', artist: 'Preview Artist' }} />
+      </div>
+    </main>
+  );
+}
+
+function HearthPreview() {
+  return (
+    <main className="dashboard" data-theme="hearth">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="hearth-preview-card clock-panel glass"><span>9:41</span></div>
+      <aside className="hearth-preview-card side-column glass"><span>Weather</span></aside>
+      <section className="hearth-preview-card media-row">
+        <div className="player-slot"><div className="player glass"><div className="album"><span>♪</span></div><div className="track"><div className="track-copy"><strong>Evening Lights</strong><span>Preview Artist</span></div><div className="progress"><span /></div></div></div></div>
+      </section>
+    </main>
+  );
+}
+
+function DashboardApp() {
   const [clockFace, setClockFace] = useState('digital');
   const [fuzzyClockPrecision, setFuzzyClockPrecision] = useState('daypart');
   const [backgroundTheme, setBackgroundTheme] = useState('midnight');
@@ -738,4 +765,10 @@ export default function App() {
       }} />}
     </main>
   );
+}
+
+export default function App() {
+  if (hearthPreview) return <HearthPreview />;
+  if (soundtrackPreview) return <SoundtrackPreview />;
+  return <DashboardApp />;
 }
