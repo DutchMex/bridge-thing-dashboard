@@ -1,7 +1,7 @@
 {
   "id": "0199c5e8-7a3e-7d19-ae2f-3b4ce4d7a301",
   "name": "Glass Dashboard",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "A liquid-glass dashboard with clock, weather and playback.",
   "categories": [
     "dashboards",
@@ -245,6 +245,18 @@
         "label": "Enable weather data sharing",
         "description": "Allow your city name and resolved coordinates to be sent to Open-Meteo for weather data",
         "default": false
+      }
+    },
+    {
+      "type": "string",
+      "data": {
+        "key": "weatherLocation",
+        "label": "Weather location",
+        "description": "Choose a city in the dashboard or Desktop settings. Its name and forecast coordinates are shared with Open-Meteo only when weather data sharing is enabled.",
+        "pattern": null,
+        "minLength": null,
+        "maxLength": null,
+        "default": "Amsterdam"
       }
     },
     {
