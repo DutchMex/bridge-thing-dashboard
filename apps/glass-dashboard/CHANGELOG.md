@@ -1,5 +1,9 @@
 # Glass Dashboard
 
+## 0.1.9
+
+- Fix saving the city for the weather.
+
 ## 0.1.8
 
 Update Soundtrack player spacing and add the animated Hearth theme
