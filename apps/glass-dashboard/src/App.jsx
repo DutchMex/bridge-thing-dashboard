@@ -598,6 +598,35 @@ function HearthPreview() {
   );
 }
 
+// the dial arrives as a horizontal wheel event per detent, its press as Enter, and the top buttons as 1 to 4
+function useControls(enabled, { onDial, onPress, onPreset }) {
+  const latest = useRef();
+  latest.current = { onDial, onPress, onPreset };
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const handleWheel = (event) => {
+      const delta = Math.abs(event.deltaX) >= Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (delta) latest.current.onDial(Math.sign(delta));
+    };
+    const handleKey = (event) => {
+      const preset = ['1', '2', '3'].indexOf(event.key) + 1;
+      if (event.key !== 'Enter' && !preset) return;
+      // also keeps Enter from clicking whichever on-screen button was tapped last
+      event.preventDefault();
+      if (event.repeat) return;
+      if (preset) latest.current.onPreset(preset);
+      else latest.current.onPress();
+    };
+    window.addEventListener('wheel', handleWheel, { passive: true });
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [enabled]);
+}
+
 function DashboardApp() {
   const [clockFace, setClockFace] = useState('digital');
   const [fuzzyClockPrecision, setFuzzyClockPrecision] = useState('daypart');
@@ -734,6 +763,17 @@ function DashboardApp() {
     else if (action === 'previous') await client.player.skipPrev({ allowSeeking: true });
     else if (action === 'next') await client.player.skipNext();
   }
+
+  const togglePlayback = () => playbackAction(playerState?.playback?.state === 'playing' ? 'pause' : 'play');
+  useControls(!searchOpen, {
+    onDial: (direction) => (direction > 0 ? client.audio.volumeUp() : client.audio.volumeDown()),
+    onPress: togglePlayback,
+    onPreset: (preset) => {
+      if (preset === 1) playbackAction('previous');
+      else if (preset === 2) togglePlayback();
+      else playbackAction('next');
+    },
+  });
 
   const soundtrackConfigured = soundtrackEnabled && Boolean(soundtrackUrl.trim());
   const showPlayer = showPlayback && (alwaysPlayer || playerState?.playback?.state === 'playing');
