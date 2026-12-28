@@ -1,5 +1,10 @@
 # Glass Dashboard
 
+## 0.1.9
+
+- Turn the dial for volume and press it to play or pause.
+- Use top buttons 1 to 3 for previous, play/pause and next.
+
 ## 0.1.8
 
 Update Soundtrack player spacing and add the animated Hearth theme
