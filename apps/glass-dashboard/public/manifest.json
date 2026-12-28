@@ -248,6 +248,18 @@
       }
     },
     {
+      "type": "string",
+      "data": {
+        "key": "weatherLocation",
+        "label": "Weather location",
+        "description": "Choose a city in the dashboard or Desktop settings. Its name and forecast coordinates are shared with Open-Meteo only when weather data sharing is enabled.",
+        "pattern": null,
+        "minLength": null,
+        "maxLength": null,
+        "default": "Amsterdam"
+      }
+    },
+    {
       "type": "boolean",
       "data": {
         "key": "alwaysShowPlayback",
